@@ -1,0 +1,48 @@
+project: Northgate AI Stock Predictor
+seed: 42
+
+download_start: "2014-01-01"
+start_date: "2015-01-01"
+end_date: "2024-01-01"
+
+tickers:
+  - AAPL
+  - MSFT
+  - JPM
+  - XOM
+  - JNJ
+  - PG
+  - NVDA
+  - KO
+  - CAT
+  - HD
+
+benchmark: "^GSPC"
+volatility_index: "^VIX"
+
+sector_etfs:
+  - XLK
+  - XLF
+  - XLE
+  - XLV
+  - XLP
+  - XLI
+  - XLY
+
+macro_series:
+  - DGS3MO
+  - DGS10
+  - CPIAUCSL
+  - UNRATE
+
+horizons: [1, 5]
+sequence_length: 60
+
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+portfolio:
+  max_weight: 0.30
+  simulations: 20000
