@@ -1,0 +1,9 @@
+Model,Horizon,CV_Return_MAE,Best_Parameters
+Ridge,1,0.013358928291545061,{'regressor__model__alpha': 50}
+Random Forest,1,0.013042212607105428,"{'regressor__model__max_depth': 8, 'regressor__model__min_samples_leaf': 5, 'regressor__model__n_estimators': 80}"
+XGBoost,1,0.015225676260888577,"{'regressor__model__learning_rate': 0.05, 'regressor__model__max_depth': 3, 'regressor__model__n_estimators': 120}"
+SVR,1,0.01192258600267503,"{'regressor__model__C': 0.5, 'regressor__model__epsilon': 0.1}"
+Ridge,5,0.040149244152840005,{'regressor__model__alpha': 50}
+Random Forest,5,0.032775390203066114,"{'regressor__model__max_depth': 12, 'regressor__model__min_samples_leaf': 10, 'regressor__model__n_estimators': 120}"
+XGBoost,5,0.03421739190816879,"{'regressor__model__learning_rate': 0.03, 'regressor__model__max_depth': 4, 'regressor__model__n_estimators': 180}"
+SVR,5,0.027504944168982987,"{'regressor__model__C': 0.5, 'regressor__model__epsilon': 0.1}"
