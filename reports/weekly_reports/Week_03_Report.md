@@ -31,7 +31,7 @@ Random Forest        1            -0.1015                   -0.0903             
 
 ## Automated Verification
 ........                                                                 [100%]
-8 passed in 1.25s
+8 passed in 1.33s
 
 
 Week 3 technical implementation: COMPLETED.

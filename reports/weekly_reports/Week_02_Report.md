@@ -31,7 +31,7 @@ without optimizing against the held-out test period.
 ### Automated tests
 
 [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                                 [100%][0m
-[32m[32m[1m8 passed[0m[32m in 3.97s[0m[0m
+[32m[32m[1m8 passed[0m[32m in 4.29s[0m[0m
 
 ### Next milestone
 
