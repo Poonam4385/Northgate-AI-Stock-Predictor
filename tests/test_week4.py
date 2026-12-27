@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -148,3 +148,39 @@ def test_dashboard_startup():
     assert len(app.exception) == 0, [
         e.message for e in app.exception
     ]
+
+
+def test_recommendation_backtest():
+
+    metrics = pd.read_csv(
+        REPORTS / "recommendation_backtest_metrics.csv"
+    )
+
+    df = pd.read_parquet(
+        DATA / "recommendation_backtest.parquet"
+    )
+
+    assert set(metrics["Horizon"]) == {1, 5}
+
+    for _, row in metrics.iterrows():
+
+        sample = df.loc[df["Horizon"] == row["Horizon"]]
+
+        active = sample["Actionable"].astype(bool)
+
+        assert len(sample) == row["Samples"]
+
+        np.testing.assert_allclose(
+            active.mean() * 100,
+            row["Signal_Coverage_%"]
+        )
+
+        np.testing.assert_allclose(
+            sample.loc[active, "Correct"].mean() * 100,
+            row["Recommendation_Hit_Rate_%"]
+        )
+
+        np.testing.assert_allclose(
+            sample.loc[active, "Buy_Hold_Correct"].mean() * 100,
+            row["Buy_Hold_Matched_Hit_Rate_%"]
+        )

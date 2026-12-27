@@ -14,7 +14,7 @@ interactive risk analytics.
 - 8 forecasting architectures
 - 19,817 scored financial news records
 - 20,000 Monte Carlo portfolio simulations
-- 32 passing automated tests
+- 33 passing automated tests
 - Interactive seven-section Streamlit dashboard
 
 ## System Architecture
@@ -57,6 +57,8 @@ price and return errors, directional accuracy and prediction intervals.
 FinBERT and VADER financial news scoring, daily aggregation,
 sentiment momentum, news spikes and market mood classification.
 
+Text preprocessing removes URLs, ticker symbols and boilerplate, and expands financial abbreviations. VADER capitalization is preserved.
+
 Controlled ablation experiments use matched evaluation samples.
 
 ### Portfolio Optimization
@@ -68,7 +70,8 @@ maximum Sharpe and minimum variance portfolios, long-only allocations,
 ### Recommendation Engine
 
 Adjustable forecast, sentiment and risk scoring with BUY, HOLD and SELL
-research signals and allocation drift alerts.
+research signals, explicit rebalancing actions and allocation drift alerts.
+Historical recommendation hit-rates are compared with matched buy-and-hold samples.
 
 ## Key Findings
 
@@ -77,9 +80,10 @@ research signals and allocation drift alerts.
 - No evaluated model demonstrated consistent superiority across
   both price forecasting and directional accuracy.
 - More sentiment features did not automatically improve forecast performance.
-- The optimized portfolio underperformed equal weighting in realized
-  Sharpe ratio by 1.1208.
-- All 32 automated tests passed.
+- Optimized portfolio Sharpe difference versus equal weight: -1.1208.
+- 1-day recommendation hit-rate: 45.38% versus 53.36% matched buy-and-hold.
+- 5-day recommendation hit-rate: 49.48% versus 56.89% matched buy-and-hold.
+- All 33 automated tests passed.
 
 Negative findings are retained to preserve scientific integrity.
 

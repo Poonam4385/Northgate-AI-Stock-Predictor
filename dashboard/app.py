@@ -37,6 +37,9 @@ def load_data():
         "metrics": pd.read_csv(REPORTS / "all_model_metrics.csv"),
         "ablation": pd.read_csv(REPORTS / "sentiment_ablation_metrics.csv"),
         "impact": pd.read_csv(REPORTS / "sentiment_ablation_impact.csv"),
+        "recommendation_metrics": pd.read_csv(
+    REPORTS / "recommendation_backtest_metrics.csv"
+),
         "weights": pd.read_csv(REPORTS / "portfolio_weights.csv"),
         "frontier": pd.read_csv(REPORTS / "portfolio_frontier.csv"),
         "simulated": pd.read_parquet(
@@ -159,6 +162,25 @@ with tabs[0]:
     c2.metric("Market records", f"{len(D['market']):,}")
     c3.metric("Financial news", f"{len(D['news']):,}")
     c4.metric("AI architectures", 8)
+    mood = D["sentiment"].loc[
+        D["sentiment"]["Date"] == asof
+    ].iloc[0]
+
+    fig = go.Figure(go.Indicator(
+        mode="gauge+number",
+        value=float(mood["Market_FinBERT"]),
+        title={"text": f"Historical Market Mood: {mood['Market_Mood']}"},
+        gauge={
+            "axis": {"range": [-1, 1]},
+            "steps": [
+                {"range": [-1, -0.1], "color": "#FCA5A5"},
+                {"range": [-0.1, 0.1], "color": "#E2E8F0"},
+                {"range": [0.1, 1], "color": "#86EFAC"}
+            ]
+        }
+    ))
+
+    chart(fig)
 
     st.subheader("Historical Market Performance")
 
@@ -333,7 +355,15 @@ with tabs[3]:
     st.dataframe(
         allocations.round(2), use_container_width=True
     )
-
+    chart(px.pie(
+        weights.assign(
+            Allocation=weights["Max_Sharpe"].clip(lower=0) * 100
+        ),
+        names="Ticker",
+        values="Allocation",
+        hole=0.4,
+        title="Maximum Sharpe Portfolio Allocation"
+    ))
     chart(px.line(nav, title="Historical Portfolio Growth"))
 
     st.caption(
@@ -429,7 +459,18 @@ with tabs[5]:
 with tabs[6]:
 
     st.subheader("Explainable Historical Trading Signals")
+    st.subheader("Historical Recommendation Hit-Rate")
 
+    st.dataframe(
+        D["recommendation_metrics"].round(4),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "Historical backtest uses the default scoring weights. "
+        "Interactive controls below adjust the allocation snapshot."
+    )
     c1, c2, c3 = st.columns(3)
 
     a = c1.slider("Forecast weight", 0.0, 1.0, 0.50, 0.05)

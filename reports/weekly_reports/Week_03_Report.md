@@ -20,8 +20,8 @@
 ## Test Results
 
         Model  Horizon  MAE_Improvement_%  Return_MAE_Improvement_%  Direction_Improvement_pp
-Random Forest        1            -0.1015                   -0.0903                    0.0000
-  Transformer        5             1.3079                    1.7029                    6.8571
+Random Forest        1            -0.0973                   -0.0848                    0.0000
+  Transformer        5             1.2837                    1.6856                    6.8929
 
 ## Limitations
 - Uneven historical news coverage.
@@ -31,7 +31,7 @@ Random Forest        1            -0.1015                   -0.0903             
 
 ## Automated Verification
 ........                                                                 [100%]
-8 passed in 1.33s
+8 passed in 1.43s
 
 
 Week 3 technical implementation: COMPLETED.

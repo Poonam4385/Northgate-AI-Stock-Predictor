@@ -161,6 +161,7 @@ impact = pd.read_csv(R / "sentiment_ablation_impact.csv").query(
 weights = pd.read_csv(R / "portfolio_weights.csv")
 risk = indexed_csv("portfolio_backtest_metrics.csv", "Strategy")
 rec = pd.read_csv(R / "stock_recommendations.csv")
+recommendation_metrics = pd.read_csv(R / "recommendation_backtest_metrics.csv")
 
 risk_index = risk.set_index("Strategy")
 
@@ -194,7 +195,7 @@ table(pd.DataFrame({
     ],
     "Result": [
         len(market), len(macro), len(panel), len(features),
-        len(news), 8, len(mc), "32 / 32"
+        len(news), 8, len(mc), "33 / 33"
     ]
 }), [0.65, 0.35])
 
@@ -477,7 +478,7 @@ text("Signals require a composite threshold of +/-0.25 with a "
 
 table(rec.query("Horizon == 1")[[
     "Ticker", "Forecast_Return_%", "Composite_Score",
-    "Signal", "Drift_pp"
+    "Signal", "Drift_pp", "Rebalance_Action"
 ]].rename(columns={
     "Forecast_Return_%": "Forecast %",
     "Composite_Score": "Score",
@@ -486,6 +487,24 @@ table(rec.query("Horizon == 1")[[
 
 text("These are historical simulated signals, not current investment "
      "recommendations.")
+
+text("Historical Recommendation Hit-Rate Backtest")
+
+table(recommendation_metrics[[
+    "Horizon", "Signal_Coverage_%",
+    "Recommendation_Hit_Rate_%",
+    "Buy_Hold_Matched_Hit_Rate_%",
+    "Improvement_pp"
+]].rename(columns={
+    "Signal_Coverage_%": "Coverage %",
+    "Recommendation_Hit_Rate_%": "Hit Rate %",
+    "Buy_Hold_Matched_Hit_Rate_%": "Buy-Hold %",
+    "Improvement_pp": "Difference pp"
+}))
+
+text("Hit-rates exclude HOLD signals and compare against buy-and-hold "
+     "on identical actionable samples.")
+
 
 text("The interactive Streamlit dashboard includes Overview, "
      "AI Forecast, Model Comparison, Portfolio, Risk Analytics, "
@@ -512,12 +531,11 @@ table(pd.DataFrame({
     ],
     "Outcome": [
         "8 tests passed", "8 tests passed", "8 tests passed",
-        "8 tests passed", "Dataset rebuild validated",
+        "9 tests passed", "Dataset rebuild and retraining verified",
         "Not achieved"
     ]
 }), [0.65, 0.35])
 
-text("Reproducibility commands:")
 text("Reproducibility commands:")
 text("python -m src.pipeline data")
 text("python -m src.pipeline train")

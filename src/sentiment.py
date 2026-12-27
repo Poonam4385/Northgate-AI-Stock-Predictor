@@ -7,13 +7,19 @@ import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from nltk.sentiment import SentimentIntensityAnalyzer
 import nltk
+from src.text_cleaning import clean_financial_text, PREPROCESS_VERSION
 
 
 def score_news(root, batch_size=32, refresh=False):
     output = root / "data/processed/news_scored.parquet"
 
     if output.exists() and not refresh:
-        return pd.read_parquet(output)
+        cached = pd.read_parquet(output)
+        if (
+            "Text_Preprocess_Version" in cached
+            and cached["Text_Preprocess_Version"].eq(PREPROCESS_VERSION).all()
+        ):
+            return cached
 
     news = pd.read_parquet(
         root / "data/processed/news_aligned.parquet"
@@ -23,6 +29,12 @@ def score_news(root, batch_size=32, refresh=False):
         news["Headline"].fillna("").astype(str) + ". "
         + news["Summary"].fillna("").astype(str)
     ).str.replace(r"\s+", " ", regex=True).str.strip()
+
+    tickers = set(news["Ticker"]) - {"MARKET"}
+
+    news["Text"] = news["Text"].map(
+        lambda t: clean_financial_text(t, tickers)
+    )
 
     texts = news["Text"].drop_duplicates().tolist()
 
@@ -59,7 +71,7 @@ def score_news(root, batch_size=32, refresh=False):
         for i in range(0, len(texts), batch_size):
 
             batch = tokenizer(
-                texts[i:i + batch_size],
+                [t.lower() for t in texts[i:i + batch_size]],
                 padding=True,
                 truncation=True,
                 max_length=96,
@@ -93,6 +105,8 @@ def score_news(root, batch_size=32, refresh=False):
     )
 
     assert news[["FinBERT", "VADER"]].notna().all().all()
+
+    news["Text_Preprocess_Version"] = PREPROCESS_VERSION
 
     news.to_parquet(output, index=False)
 

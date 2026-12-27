@@ -107,7 +107,14 @@ def build_recommendations(
     )
 
     df["Rebalance_Alert"] = df["Drift_pp"].abs() > drift_limit * 100
-
+    df["Rebalance_Action"] = np.select(
+        [
+            df["Drift_pp"] > drift_limit * 100,
+            df["Drift_pp"] < -drift_limit * 100
+        ],
+        ["INCREASE", "REDUCE"],
+        default="HOLD"
+    )
     df["Model"] = selected["Model"]
     df["Condition"] = selected["Condition"]
     df["Horizon"] = horizon
@@ -118,7 +125,7 @@ def build_recommendations(
         "Risk_Score", "Composite_Score", "Signal",
         "Annual_Volatility_%", "News_Count", "Market_Mood",
         "Current_Weight_%", "Target_Weight_%",
-        "Drift_pp", "Rebalance_Alert"
+        "Drift_pp", "Rebalance_Alert", "Rebalance_Action"
     ]
 
     return df[columns].sort_values(
